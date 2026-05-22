@@ -31,6 +31,12 @@
   border-color: #4c8bf5;
 }
 
+.apply-field-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .apply-radio-row,
 .apply-check-row {
   display: flex;
@@ -44,6 +50,18 @@
 .apply-check-row input {
   width: 16px;
   height: 16px;
+}
+
+.apply-course-price {
+  margin-left: auto;
+  color: #666;
+}
+
+.apply-error {
+  margin: 0;
+  color: #d14343;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
 .apply-price-summary {
