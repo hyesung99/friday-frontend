@@ -37,16 +37,17 @@ console.log('[4] check agreement checkboxes (>= 3)');
 const checks = await page.locator('input[type="checkbox"]').count();
 console.log('   checkboxes =', checks);
 
-console.log('[5] click submit with empty form → expect alert (anti-pattern: schema empty, onSubmit if-cascade)');
+console.log('[5] click submit with empty form → expect inline validation error');
 await page.click('button[type="submit"]');
 await page.waitForTimeout(300);
-console.log('   alerts captured =', alerts.length, alerts[0]?.message);
+const courseErrorText = await page.locator('.apply-error').first().textContent();
+console.log('   first error =', courseErrorText);
 
 console.log('[6] fill course');
 await page.click('input[value="react-master"]');
 await page.waitForTimeout(100);
 
-console.log('[7] check price summary updated via jotai atom');
+console.log('[7] check price summary updated from selected course');
 const priceText = await page.locator('.apply-price-summary strong').textContent();
 console.log('   priceText =', priceText);
 
@@ -88,7 +89,7 @@ const summary = {
   radios,
   checkboxes: checks,
   priceText,
-  alertOnEmpty: alerts[0]?.message,
+  courseErrorText,
   modalVisible,
   consoleErrors,
   pageErrors,
@@ -101,7 +102,7 @@ const ok =
   radios === 3 &&
   checks >= 3 &&
   priceText?.includes('450,000') &&
-  alerts[0]?.message?.includes('강의') &&
+  courseErrorText?.includes('강의') &&
   modalVisible &&
   pageErrors.length === 0;
 
