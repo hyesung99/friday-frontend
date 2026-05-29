@@ -19,4 +19,13 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    files: ['src/routes/**/*.{ts,tsx}', 'src/routeTree.gen.ts'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+  {
+    ignores: ['src/routeTree.gen.ts'],
+  },
 ])
