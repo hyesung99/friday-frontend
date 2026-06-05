@@ -54,13 +54,9 @@ export const CourseDetailPage = () => {
       >
         <SecondaryCtaButton
           type="button"
+          data-active={wished}
           onClick={() => setWished((v) => !v)}
-          style={{
-            flex: '0 0 96px',
-            background: wished ? '#fff5f6' : '#ffffff',
-            color: wished ? '#e8344e' : '#8b8f95',
-            borderColor: wished ? '#e8344e' : '#d9d9d9',
-          }}
+          style={{ flex: '0 0 96px' }}
         >
           {wished ? '♥ 찜' : '♡ 찜'}
         </SecondaryCtaButton>
