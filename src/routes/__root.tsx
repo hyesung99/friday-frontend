@@ -26,6 +26,9 @@ function RootLayout() {
         <Link to="/course-detail" activeProps={{ style: { color: '#4c8bf5' } }}>
           week_3 · 강의 상세
         </Link>
+        <Link to="/mypage" activeProps={{ style: { color: '#4c8bf5' } }}>
+          week_4 · 마이페이지
+        </Link>
       </nav>
       <Outlet />
     </div>

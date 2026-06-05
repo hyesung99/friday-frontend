@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as week_4MypageRouteImport } from './routes/(week_4)/mypage'
 import { Route as week_3CourseDetailRouteImport } from './routes/(week_3)/course-detail'
 import { Route as week_2ApplyRouteImport } from './routes/(week_2)/apply'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const week_4MypageRoute = week_4MypageRouteImport.update({
+  id: '/(week_4)/mypage',
+  path: '/mypage',
   getParentRoute: () => rootRouteImport,
 } as any)
 const week_3CourseDetailRoute = week_3CourseDetailRouteImport.update({
@@ -33,30 +39,39 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/apply': typeof week_2ApplyRoute
   '/course-detail': typeof week_3CourseDetailRoute
+  '/mypage': typeof week_4MypageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/apply': typeof week_2ApplyRoute
   '/course-detail': typeof week_3CourseDetailRoute
+  '/mypage': typeof week_4MypageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/(week_2)/apply': typeof week_2ApplyRoute
   '/(week_3)/course-detail': typeof week_3CourseDetailRoute
+  '/(week_4)/mypage': typeof week_4MypageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/apply' | '/course-detail'
+  fullPaths: '/' | '/apply' | '/course-detail' | '/mypage'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/apply' | '/course-detail'
-  id: '__root__' | '/' | '/(week_2)/apply' | '/(week_3)/course-detail'
+  to: '/' | '/apply' | '/course-detail' | '/mypage'
+  id:
+    | '__root__'
+    | '/'
+    | '/(week_2)/apply'
+    | '/(week_3)/course-detail'
+    | '/(week_4)/mypage'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   week_2ApplyRoute: typeof week_2ApplyRoute
   week_3CourseDetailRoute: typeof week_3CourseDetailRoute
+  week_4MypageRoute: typeof week_4MypageRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -66,6 +81,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(week_4)/mypage': {
+      id: '/(week_4)/mypage'
+      path: '/mypage'
+      fullPath: '/mypage'
+      preLoaderRoute: typeof week_4MypageRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/(week_3)/course-detail': {
@@ -89,6 +111,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   week_2ApplyRoute: week_2ApplyRoute,
   week_3CourseDetailRoute: week_3CourseDetailRoute,
+  week_4MypageRoute: week_4MypageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

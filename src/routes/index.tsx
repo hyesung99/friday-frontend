@@ -17,6 +17,12 @@ const examples = [
     title: '강의 상세 페이지',
     desc: '스타일링 / 디자인 시스템 안티 패턴',
   },
+  {
+    to: '/mypage',
+    week: 'week_4',
+    title: '마이페이지',
+    desc: '데이터 패칭 / 비동기 안티 패턴',
+  },
 ] as const
 
 function Home() {
